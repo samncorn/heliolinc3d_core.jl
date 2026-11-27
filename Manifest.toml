@@ -2,7 +2,7 @@
 
 julia_version = "1.12.6"
 manifest_format = "2.0"
-project_hash = "1a2b301d6ec4439a25c8c8744fe7888ec0f3daec"
+project_hash = "70118755b0fe42eb43a902982598c3a345662be5"
 
 [[deps.Accessors]]
 deps = ["CompositionsBase", "ConstructionBase", "Dates", "InverseFunctions", "MacroTools"]
@@ -672,7 +672,7 @@ uuid = "3096924e-154f-4f74-b9f4-9a632374c66c"
 version = "0.4.0"
 
 [[deps.heliolinc_core]]
-deps = ["Dates", "Kepler", "LinearAlgebra", "LoggingExtras", "NearestNeighbors", "Printf", "ProgressMeter", "Roots", "Rotations", "StaticArrays", "dbscan"]
+deps = ["Dates", "Kepler", "LinearAlgebra", "LoggingExtras", "NearestNeighbors", "Printf", "ProgressMeter", "Random", "Roots", "Rotations", "StaticArrays", "dbscan"]
 path = "."
 uuid = "16a1ad62-fb2e-42e9-a61f-8ebe2a9105dd"
 version = "0.1.0"

@@ -7,6 +7,59 @@ function cluster_all(points, radius, min_pts; n_threads = 1, max_pts = Inf)
     return clusters
 end
 
+# """ fitting is integrated directly into the clustering loop. This will increase clustering time, but reduce the deduplicating load
+
+# Only single threaded for the moment
+# """
+# function cluster_with_fits(arrows, tracklets, observations; search_pts = 10, min_pts = 3, r_max = 1e-2, t_stencil = 8/24, chi2_lim = 3.0)
+#     # use a kdtree lookup to traverse neighbors
+#     # check for valid linkages with a time stencil 
+
+#     tree    = KDTree(arrows)
+#     labels  = zeros(Int, length(observations))
+#     idxs    = Int[]
+#     stencil = zeros(Float64, min_pts)
+
+#     for (l, x) in enumerate(arrows)
+#         if labels[l] != 0
+#             # if the point is already attributed to a cluster, we move on
+#             continue
+#         end
+
+#         empty!(idxs)
+#         inrange!(idxs, tree, arr, search_pts, true)
+#         # inliers = zeros(2*length(idxs))
+
+#         for i in idxs
+#             if labels[i] != 0
+#                 continue
+#             end
+
+#             for o in tracklets[i]
+#                 # insert time into stencil
+#                 # check whether we have a good linkage
+#                 obs = observations[o]
+
+#                 if !(valid_linkage)
+#                     continue
+#                 else
+#                     dx, chi2 = kalmen_step()
+
+#                     if chi2 > chi2_lim # need to tune
+#                         continue
+#                     end
+
+#                     # we accept the observation
+#                     x += dx
+#                     labels[o] = l
+#                 end
+#             end
+#         end
+#     end
+
+#     return labels
+# end
+
 function cluster_unique(points, radius, min_pts; n_threads = 1, max_pts = Inf)
     # use a kdtree lookup to assign labels
     # if there is a collision, accept only the largest cluster (have to track cluster sizes)
